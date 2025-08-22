@@ -1,14 +1,13 @@
 package ru.min.restaurantservice.mapper;
 
 import org.mapstruct.Mapper;
-import org.springframework.stereotype.Component;
 import ru.min.restaurantservice.dto.request.RestaurantRequest;
 import ru.min.restaurantservice.dto.response.RestaurantResponse;
 import ru.min.restaurantservice.entity.Restaurant;
 
 import java.util.List;
 
-@Component
+@Mapper(componentModel = "spring")
 public interface RestaurantMapper {
     Restaurant toEntity(RestaurantRequest request);
 

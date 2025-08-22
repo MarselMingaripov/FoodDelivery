@@ -1,13 +1,13 @@
 package ru.min.restaurantservice.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+
+import java.math.BigDecimal;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -17,9 +17,11 @@ public class MenuItem {
     private Long id;
 
     private String name;
-    private Double price;
 
-    @ManyToOne
-    @JoinColumn(name = "restaurant_id")
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;  // вместо Double
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "restaurant_id", nullable = false)
     private Restaurant restaurant;
 }
