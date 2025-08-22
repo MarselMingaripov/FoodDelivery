@@ -8,9 +8,29 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: fooddb
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  postgres-restaurant:
+      image: postgres:15
+      container_name: restaurantdb
+      environment:
+        POSTGRES_DB: restaurantdb
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+      ports:
+        - "5434:5432"
+
+  postgres-order:
+    image: postgres:15
+    container_name: orderdb
+    environment:
+      POSTGRES_DB: orderdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5435:5432"
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.0
